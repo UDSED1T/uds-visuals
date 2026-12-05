@@ -451,7 +451,7 @@ nav .bar .bk{margin-left:8px}
   <div class="wsub"><h3>Long-form <em>builds trust</em></h3><p>YouTube episodes, vlogs and business shows, structured as stories.</p></div>
   <div class="grid" id="workGrid"></div>
   <div class="gap"></div>
-  <div class="wsub"><h3>Short-form <em>builds reach</em></h3><p>Reels in English for Dubai creators and brands. In Latvia, with MD Digital, <b style="color:var(--ink);font-weight:500">2,500+ short-form videos</b> for businesses from construction to food and from cars to sports.</p></div>
+  <div class="wsub"><h3>Short-form <em>builds reach</em></h3><p>Reels in English for Dubai creators and brands, and more than <b style="color:var(--ink);font-weight:500">2,500 short-form videos</b> created for businesses, from construction to food and from cars to sports.</p></div>
   <div class="ltabs glass" role="tablist" aria-label="Short-form language"><button role="tab" data-lang="en">English</button><button role="tab" data-lang="lv">Latvian · LV</button></div>
   <p class="small" id="lvCap" style="margin:0 0 14px"></p>
   <div class="niches" id="niches"></div>
@@ -574,7 +574,7 @@ const LV=[
  {lang:"en",n:"Reach Rouzzy",k:"Business reel",url:"",clip:"reels/rouzzy.mp4",poster:"reels/rouzzy.jpg",desc:"Why Boring Businesses Make the Money. A short-form reel for Reach Rouzzy.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
  {lang:"en",n:"GloveTray",k:"Product ad",url:"",clip:"reels/glovetray.mp4",poster:"reels/glovetray.jpg",desc:"A short-form product ad for GloveTray.",bg:"linear-gradient(170deg,#2a2f36,#0c0e12)"},
  {lang:"en",n:"Reach Rouzzy",k:"Personal Brand",url:"",clip:"reels/rouzzy-2.mp4",poster:"reels/rouzzy-2.jpg",desc:"Consistency Without Strategy Is Just Noise. A short-form reel for Reach Rouzzy.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
- {lang:"lv",n:"Short-form ad",k:"Latvian language",url:"",clip:"reels/lv-ad.mp4",poster:"reels/lv-ad.jpg",desc:"A short-form ad in Latvian, edited with MD Digital.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
+ {lang:"lv",n:"Short-form ad",k:"Latvian language",url:"",clip:"reels/lv-ad.mp4",poster:"reels/lv-ad.jpg",desc:"A short-form ad in Latvian.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
  {lang:"lv",n:"Xpadel Jelgava",k:"Opening edit",url:"",clip:"reels/xpadel.mp4",poster:"reels/xpadel.jpg",bg:"linear-gradient(170deg,#2d3a1e,#10140a)"},
  {lang:"lv",n:"Ausmeņa Kebabs",k:"Short-form ad",url:"",clip:"reels/ausmena.mp4",poster:"reels/ausmena.jpg",bg:"linear-gradient(170deg,#4a2418,#170c08)"},
  {lang:"lv",n:"Green Motors",k:"Short-form ad",url:"",clip:"reels/green-motors.mp4",poster:"reels/green-motors.jpg",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
@@ -589,7 +589,7 @@ const PRICING=[
 const NICHES=["Construction","Food & restaurants","Cars","Sports","and many more"];
 const FAQ=[
  ["What do you edit?","Long-form YouTube videos (vlogs, business shows, documentary-style episodes) and short-form vertical video for Reels, TikTok and Shorts."],
- ["Who have you worked with?","Dubai founders and creators like The Deal Hunt, Dylan Ferguson and Kristaps Kukainis of Eksplode Media, pro fighter Warren 'The Mechanic' Spencer, and 2,500+ short-form videos for Latvian brands through MD Digital."],
+ ["Who have you worked with?","Dubai founders and creators like The Deal Hunt, Dylan Ferguson and Kristaps Kukainis of Eksplode Media, pro fighter Warren 'The Mechanic' Spencer, and more than 2,500 short-form videos for brands and businesses."],
  ["Do you work remotely?","Yes. I'm based in Latvia and edit for creators abroad, including Dubai. Footage is shared online."],
  ["What do I need to send?","Your raw footage and one or two videos whose style you love. A short call covers the rest."],
  ["How much does it cost and how fast is it?","It depends on video length, volume and style. We agree on both on the call, before any work starts."],
@@ -654,7 +654,7 @@ $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" s
   <div><div class="n">${esc(l.n)}</div><div class="bar"><i></i></div></div></button>`).join('');
 
 {const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('.reel .rv').forEach(v=>vio.observe(v))}
-{const CAP={en:"English short-form for international brands and creators.",lv:"Latvian market with MD Digital. A few of the biggest names:"};
+{const CAP={en:"English short-form for international brands and creators.",lv:"Latvian-language short-form. A few of the biggest names:"};
  const setLang=lg=>{let n=0;document.querySelectorAll('#lvGrid .reel').forEach((r,i)=>{const on=(LV[i].lang||'lv')===lg;r.hidden=!on;if(on)n++;const v=r.querySelector('video');if(v&&!on)v.pause()});
   $('lvGrid').style.setProperty('--n',Math.max(n,4));$('lvEmpty').hidden=n>0;$('niches').hidden=lg!=='lv';$('lvHint').hidden=n<2;$('lvCap').textContent=n?CAP[lg]:'';
   document.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.lang===lg))};
@@ -689,8 +689,8 @@ const render=()=>{const it=items[cur];let top,body;
   body=`${pv?`<p class="pvl"><span class="dot"></span>Preview · first minute</p>`:''}<h3 id="dt">${esc(w.t)}</h3><p class="small">${esc(w.who)}</p><p class="lede">${esc(w.note)}</p>
   <div class="row"><a class="btn acc" href="${esc(w.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="btn glass sm" href="${esc(bookHref)}" data-close>Book a call</a>${nav2}</div>`}
  else{const l=LV[it.i];
-  top=l.clip?`<div class="vstage"><video src="${esc(l.clip)}" poster="${esc(l.poster||'')}" autoplay playsinline controls loop></video></div>`:`<div class="frame v" style="background:${l.bg}"><div class="meta"><span class="pill glass">${esc(l.k)} · with MD Digital</span></div><div class="t">${esc(l.n)}</div></div>`;
-  body=`<h3 id="dt">${esc(l.n)}</h3><p class="small">Latvia · vertical 9:16</p><p class="lede">${esc(l.desc||`Short-form ads and Reels for ${l.n}, edited with MD Digital.`)}</p>
+  top=l.clip?`<div class="vstage"><video src="${esc(l.clip)}" poster="${esc(l.poster||'')}" autoplay playsinline controls loop></video></div>`:`<div class="frame v" style="background:${l.bg}"><div class="meta"><span class="pill glass">${esc(l.k)}</span></div><div class="t">${esc(l.n)}</div></div>`;
+  body=`<h3 id="dt">${esc(l.n)}</h3><p class="small">Latvia · vertical 9:16</p><p class="lede">${esc(l.desc||`Short-form ads and Reels for ${l.n}.`)}</p>
   <div class="row">${l.url?`<a class="btn acc" href="${esc(l.url)}" target="_blank" rel="noopener">Watch the reel ↗</a>`:(l.clip?`<a class="btn acc" href="${esc(bookHref)}" data-close>Book a call</a>`:`<a class="btn acc" href="${esc(bookHref)}" data-close>Ask to see the reels</a>`)}${nav2}</div>`}
  dlg.innerHTML=`<div style="position:relative">${top}<div class="dbody">${body}</div><button class="ib glass x" data-close aria-label="Close">✕</button></div>`};
 const open=k=>{cur=items.findIndex(x=>(x.type+x.i)===k);if(cur<0)return;opener=document.activeElement;render();ov.classList.add('open');ov.setAttribute('aria-hidden','false');dlg.querySelector('.x').focus()};
