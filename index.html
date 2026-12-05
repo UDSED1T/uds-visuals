@@ -125,6 +125,10 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:color-mix(in srgb
 /* latvia */
 .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .reel{aspect-ratio:9/16;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#f3f0ea;position:relative;overflow:hidden;isolation:isolate;border:0;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.reel .rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.reel.has-v::after{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 60%,rgba(0,0,0,.7))}
+.vstage{background:#000;border-radius:22px 22px 0 0;display:grid;place-items:center;overflow:hidden}
+.vstage video{display:block;height:min(68vh,720px);max-width:100%;aspect-ratio:9/16;background:#000}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.5));z-index:-1}
 .reel:hover{transform:translateY(-6px)}
 .reel .n{font-family:"Instrument Serif",serif;font-size:clamp(24px,2.6vw,34px);line-height:1.05}
@@ -496,10 +500,10 @@ const WORK=[
  {t:"Nicole's vlog",who:"Nicole Kraemer",kind:"Long-form vlog",url:"https://youtu.be/dmBOb8JQJ50",yt:"dmBOb8JQJ50",clip:"",note:"A long-form vlog edited for Nicole's channel.",bg:"linear-gradient(135deg,#3a2433,#140c12 60%,#2e2a26)"}
 ];
 const LV=[
- {n:"Green Motors",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
+ {n:"Xpadel Jelgava",k:"Opening edit",url:"",clip:"reels/xpadel.mp4",poster:"reels/xpadel.jpg",bg:"linear-gradient(170deg,#2d3a1e,#10140a)"},
+ {n:"Green Motors",k:"Short-form ad",url:"",clip:"reels/green-motors.mp4",poster:"reels/green-motors.jpg",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
  {n:"Ausmeņa Kebabs",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#4a2418,#170c08)"},
- {n:"Conway",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
- {n:"Xpadel Jelgava",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#2d3a1e,#10140a)"}
+ {n:"Conway",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#23283a,#0b0d14)"}
 ];
 const NICHES=["Construction","Food & restaurants","Cars","Sports","and many more"];
 const FAQ=[
@@ -563,10 +567,11 @@ $('workGrid').innerHTML=WORK.map((w,i)=>`<button class="work" data-open="w${i}" 
   <div class="frame${thumbOf(w)?' has-th':''}" style="background:${w.bg}">${thumbOf(w)?`<img class="th" src="${esc(thumbOf(w))}" alt="" loading="lazy" onerror="if(this.dataset.f!=1&&this.src.includes('maxresdefault')){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.parentNode.classList.remove('has-th');this.remove()}">`:''}<div class="meta"><span class="pill glass">${esc(w.kind)}</span><span>YouTube</span></div>
    <div class="meta" style="align-items:end"><div class="t">${esc(w.t)}</div>${playIcon()}</div></div>
   <div class="cap"><span>${esc(w.who)}</span><span>Edited by UDS</span></div></button>`).join('');
-$('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel" style="background:${l.bg}" data-open="l${i}" aria-label="Open ${esc(l.n)}">
+$('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" style="background:${l.bg}" data-open="l${i}" aria-label="Open ${esc(l.n)}">${l.clip?`<video class="rv" src="${esc(l.clip)}" poster="${esc(l.poster||'')}" muted loop playsinline preload="none"></video>`:''}
   <div class="top"><span class="pill glass">${esc(l.k)}</span>${playIcon()}</div>
   <div><div class="n">${esc(l.n)}</div><div class="bar"><i></i></div></div></button>`).join('');
 
+{const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('.reel .rv').forEach(v=>vio.observe(v))}
 $('niches').innerHTML=NICHES.map(n=>`<span class="chip2 glass">${esc(n)}</span>`).join('');
 /* faq */
 $('faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
@@ -592,9 +597,9 @@ const render=()=>{const it=items[cur];let top,body;
   body=`${pv?`<p class="pvl"><span class="dot"></span>Preview · first minute</p>`:''}<h3 id="dt">${esc(w.t)}</h3><p class="small">${esc(w.who)}</p><p class="lede">${esc(w.note)}</p>
   <div class="row"><a class="btn acc" href="${esc(w.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="btn glass sm" href="${esc(bookHref)}" data-close>Book a call</a>${nav2}</div>`}
  else{const l=LV[it.i];
-  top=`<div class="frame v" style="background:${l.bg}"><div class="meta"><span class="pill glass">${esc(l.k)} · with MD Digital</span></div><div class="t">${esc(l.n)}</div></div>`;
+  top=l.clip?`<div class="vstage"><video src="${esc(l.clip)}" poster="${esc(l.poster||'')}" autoplay playsinline controls loop></video></div>`:`<div class="frame v" style="background:${l.bg}"><div class="meta"><span class="pill glass">${esc(l.k)} · with MD Digital</span></div><div class="t">${esc(l.n)}</div></div>`;
   body=`<h3 id="dt">${esc(l.n)}</h3><p class="small">Latvia · vertical 9:16</p><p class="lede">Short-form ads and Reels for ${esc(l.n)}, edited with MD Digital.</p>
-  <div class="row">${l.url?`<a class="btn acc" href="${esc(l.url)}" target="_blank" rel="noopener">Watch the reel ↗</a>`:`<a class="btn acc" href="${esc(bookHref)}" data-close>Ask to see the reels</a>`}${nav2}</div>`}
+  <div class="row">${l.url?`<a class="btn acc" href="${esc(l.url)}" target="_blank" rel="noopener">Watch the reel ↗</a>`:(l.clip?`<a class="btn acc" href="${esc(bookHref)}" data-close>Book a call</a>`:`<a class="btn acc" href="${esc(bookHref)}" data-close>Ask to see the reels</a>`)}${nav2}</div>`}
  dlg.innerHTML=`<div style="position:relative">${top}<div class="dbody">${body}</div><button class="ib glass x" data-close aria-label="Close">✕</button></div>`};
 const open=k=>{cur=items.findIndex(x=>(x.type+x.i)===k);if(cur<0)return;opener=document.activeElement;render();ov.classList.add('open');ov.setAttribute('aria-hidden','false');dlg.querySelector('.x').focus()};
 const close=()=>{ov.classList.remove('open');ov.setAttribute('aria-hidden','true');setTimeout(()=>{if(!ov.classList.contains('open'))dlg.innerHTML=''},300);opener&&opener.focus&&opener.focus()};
