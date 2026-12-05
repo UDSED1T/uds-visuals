@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UDS Visuals — Uldis</title>
+<title>UDS Visuals — Uldis Jašuks</title>
+<meta name="description" content="Premium video editing for Dubai founders, creators and brands. Long-form YouTube and short-form reels by Uldis, UDS Visuals.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UDS Visuals · Where footage becomes cinema.">
+<meta property="og:description" content="Premium editing for Dubai founders, creators and brands. Long-form YouTube and short-form reels.">
+<meta property="og:image" content="https://udsed1t.github.io/uds-visuals/og.jpg">
+<meta property="og:url" content="https://udsed1t.github.io/uds-visuals/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bodoni+Moda:ital,opsz,wght@1,6..96,700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -316,10 +324,24 @@ nav .bar .bk{margin-left:8px}
 .final .lede{margin:18px auto 0}
 .final .hcta{margin-top:34px}
 .mbar{display:none}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.aph{position:relative;isolation:isolate;border-radius:24px;padding:14px;border:1px solid var(--line)}
+.aph::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--img) center/cover;filter:blur(34px) saturate(1.2);opacity:.45;z-index:-1}
+.aph img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:16px}
+.atx .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.atx h2{font-size:clamp(40px,5.4vw,76px);line-height:1;margin:0 0 22px}
+.atx .lede{margin:0 0 16px;color:var(--ink)}
+.atx p{color:var(--mute);max-width:58ch}
+.afacts{list-style:none;padding:0;margin:28px 0;display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap}
+.afacts b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1}
+.afacts span{font-size:13px;color:var(--mute)}
+.arow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sig{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:var(--mute)}
+@media(max-width:800px){.about{grid-template-columns:1fr}.aph{max-width:420px}}
 .ltabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin:0 0 16px}
 .ltabs button{border:0;background:none;color:var(--mute);padding:10px 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;transition:background .25s,color .25s}
 .ltabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-.reel[hidden],.lvhint[hidden]{display:none!important}
+.reel[hidden],.lvhint[hidden],.niches[hidden]{display:none!important}
 .niches{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.chip2{padding:8px 16px;border-radius:999px;font-size:14px}
 .clinks{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}.clinks .btn{min-height:44px;padding:0 16px;font-size:13px}
 .names{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(18px,2vw,22px);color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;width:100%}.names i{color:var(--mute);font-style:normal}
@@ -360,7 +382,7 @@ nav .bar .bk{margin-left:8px}
 
 <nav><div class="bar glass">
   <a class="mark" href="#top" aria-label="UDS Visuals, back to top"><svg class="logo" viewBox="0 0 340 140" role="img" aria-label="UDS Visuals"><use href="#uds"/></svg></a>
-  <div class="links" id="nl"><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+  <div class="links" id="nl"><a href="#results">Results</a><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
   <a class="btn acc sm bk" href="#book" data-book>Book a call</a>
 </div></nav>
 
@@ -410,12 +432,27 @@ nav .bar .bk{margin-left:8px}
   <div class="grid" id="workGrid"></div>
   <div class="gap"></div>
   <div class="wsub"><h3>Short-form <em>builds reach</em></h3><p>Reels in English for Dubai creators and brands. In Latvia, with MD Digital, <b style="color:var(--ink);font-weight:500">2,500+ short-form videos</b> for businesses from construction to food and from cars to sports.</p></div>
-  <div class="niches" id="niches"></div>
   <div class="ltabs glass" role="tablist" aria-label="Short-form language"><button role="tab" data-lang="en">English</button><button role="tab" data-lang="lv">Latvian · LV</button></div>
   <p class="small" id="lvCap" style="margin:0 0 14px"></p>
+  <div class="niches" id="niches"></div>
   <div class="lv" id="lvGrid"></div>
   <p class="small" id="lvEmpty" hidden style="padding:28px 0">English short-form samples are being added. Switch to LV to see the Latvian work, or <a href="#book" style="color:var(--ink)">book a call</a> to see more.</p>
   <p class="small lvhint" id="lvHint">Swipe for more →</p>
+</div></section>
+
+<!-- About -->
+<section class="band" id="about"><div class="wrap">
+  <div class="about">
+    <div class="aph" style="--img:url('img/uldis.jpg')"><img src="img/uldis.jpg" alt="Uldis Jašuks, editor and founder of UDS Visuals" loading="lazy"></div>
+    <div class="atx">
+      <p class="eyebrow">Your editor</p>
+      <h2>Hi, I'm <em>Uldis.</em></h2>
+      <p class="lede">For the past two years I've edited professionally for creators and brands. The videos I've cut have built audiences of 100K+ on YouTube and over 100K on Instagram.</p>
+      <p>Today I work mostly with the Dubai market: founders, investors and creators whose time is expensive and whose brand has to look it. You send the footage. I take care of the story, pacing, sound and finish, so every video feels considered and holds attention to the last second.</p>
+      <ul class="afacts"><li><b>2 years</b><span>editing professionally</span></li><li><b>100K+</b><span>on YouTube</span></li><li><b>100K+</b><span>on Instagram</span></li></ul>
+      <div class="arow"><a class="btn acc" href="#book" data-book>Work with me</a><span class="sig">Uldis Jašuks · UDS Visuals</span></div>
+    </div>
+  </div>
 </div></section>
 
 <!-- 6 · Process -->
@@ -463,7 +500,7 @@ nav .bar .bk{margin-left:8px}
   </div>
 </section>
 
-<footer><div class="wrap"><span>UDS Visuals · Uldis, video editor</span><span>Long-form · Short-form · Latvia &amp; remote</span></div></footer>
+<footer><div class="wrap"><span>UDS Visuals · Uldis Jašuks, video editor</span><span>Long-form · Short-form · Latvia &amp; remote</span></div></footer>
 
 <div class="mbar glass"><span>Ready for cinema-level edits?</span><a class="btn acc sm" href="#book" data-book>Book a call</a></div>
 
@@ -480,7 +517,7 @@ nav .bar .bk{margin-left:8px}
 /* Your VSL: a YouTube id (plays on the hosted site) or an MP4 file path (plays anywhere). */
 const VSL={yt:"",mp4:"",title:"Watch first: how UDS Visuals works"};
 /* Booking link (Calendly etc.) and contact. Empty values are hidden. */
-const CONTACT={booking:"",email:"",instagram:"",whatsapp:""};
+const CONTACT={booking:"https://wa.me/37126822910?text=Hi%20Uldis%2C%20I%27d%20like%20to%20book%20a%20call%20about%20editing.",email:"uldis1944@gmail.com",instagram:"_uldis_j",whatsapp:"+371 26822910"};
 /* Numbers. Only real figures. A stat with value "" is hidden. */
 const STATS=[
  {v:1,suf:"M+",l:"views across the YouTube channels I edit for"},
@@ -587,7 +624,7 @@ $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" s
 {const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('.reel .rv').forEach(v=>vio.observe(v))}
 {const CAP={en:"English short-form for international brands and creators.",lv:"Latvian market with MD Digital. A few of the biggest names:"};
  const setLang=lg=>{let n=0;document.querySelectorAll('#lvGrid .reel').forEach((r,i)=>{const on=(LV[i].lang||'lv')===lg;r.hidden=!on;if(on)n++;const v=r.querySelector('video');if(v&&!on)v.pause()});
-  $('lvGrid').style.setProperty('--n',Math.max(n,4));$('lvEmpty').hidden=n>0;$('lvHint').hidden=n<2;$('lvCap').textContent=n?CAP[lg]:'';
+  $('lvGrid').style.setProperty('--n',Math.max(n,4));$('lvEmpty').hidden=n>0;$('niches').hidden=lg!=='lv';$('lvHint').hidden=n<2;$('lvCap').textContent=n?CAP[lg]:'';
   document.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.lang===lg))};
  document.querySelector('.ltabs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
  setLang(LV.some(l=>l.lang==='en')?'en':'lv')}
@@ -597,10 +634,10 @@ $('faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p
 
 /* contact */
 const ctas=[],addr=[];
-if(CONTACT.booking)ctas.push(`<a class="btn acc lg" href="${esc(CONTACT.booking)}" target="_blank" rel="noopener">Book a call</a>`);
+if(CONTACT.booking)ctas.push(`<a class="btn acc lg" href="${esc(CONTACT.booking)}" target="_blank" rel="noopener">${/wa\.me/.test(CONTACT.booking)?'Book a call on WhatsApp':'Book a call'}</a>`);
 if(CONTACT.email){ctas.push(`<a class="btn ${ctas.length?'glass':'acc lg'}" href="mailto:${esc(CONTACT.email)}">Email me</a>`);addr.push(esc(CONTACT.email))}
-if(CONTACT.instagram)ctas.push(`<a class="btn glass" href="https://instagram.com/${esc(CONTACT.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
-if(CONTACT.whatsapp){ctas.push(`<a class="btn glass" href="https://wa.me/${esc(CONTACT.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`);addr.push(esc(CONTACT.whatsapp))}
+if(CONTACT.instagram)ctas.push(`<a class="btn glass" href="https://instagram.com/${esc(CONTACT.instagram)}" target="_blank" rel="noopener">Instagram</a>`);if(CONTACT.instagram)addr.push("@"+esc(CONTACT.instagram));
+if(CONTACT.whatsapp){if(!/wa\.me/.test(CONTACT.booking))ctas.push(`<a class="btn glass" href="https://wa.me/${esc(CONTACT.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`);addr.push(esc(CONTACT.whatsapp))}
 $('ctas').innerHTML=ctas.join('')||'<span class="btn acc lg" aria-disabled="true">Booking opens soon</span>';
 $('ctas').style.cssText='display:flex;gap:12px;flex-wrap:wrap;justify-content:center';
 $('addr').innerHTML=addr.join(' · ');
