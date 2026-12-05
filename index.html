@@ -245,7 +245,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .center .lede{margin-inline:auto}
 nav .bar .bk{margin-left:8px}
 .hero.vsl{text-align:center;padding-top:clamp(40px,6vw,80px)}
-.hero.vsl h1{font-size:clamp(44px,6.4vw,108px)}
+.hero.vsl h1{font-size:clamp(40px,6vw,100px)}
+.fk{position:relative;display:inline-block;color:var(--acc);font-style:italic;padding:0 .06em}
+.fk::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.09em;background:var(--acc);border-radius:2px;transform:scaleX(0);transform-origin:left;animation:fkline .9s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fkline{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.fk::after{animation:none;transform:none}}
 .hero.vsl .lede{margin:20px auto 0;max-width:60ch}
 .vbox{margin:clamp(28px,4vw,48px) auto 0;max-width:1040px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;position:relative;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:radial-gradient(90% 100% at 70% 20%,color-mix(in srgb,var(--g1) 80%,#000),#05070d 75%);box-shadow:0 50px 100px -40px rgba(0,0,0,.7)}
 .vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -390,8 +394,8 @@ nav .bar .bk{margin-left:8px}
 <header class="hero vsl" id="top">
   <div class="glow a"></div><div class="glow b"></div>
   <div class="wrap n">
-    <h1>Where footage<br><em>becomes cinema.</em></h1>
-    <p class="lede">Premium editing for YouTube creators and brands. Long-form that builds trust, short-form that builds reach, both cut to keep people watching.</p>
+    <h1>Nobody gives a <span class="fk">f*ck</span><br><em>about a boring video.</em></h1>
+    <p class="lede">So I don't make boring ones. Premium editing for Dubai founders, creators and brands: long-form that builds trust, short-form that builds reach, every cut made to keep people watching.</p>
     <div class="vbox" id="vbox"></div>
     <div class="hcta">
       <a class="btn acc lg" href="#book" data-book>Book a call</a>
