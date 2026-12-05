@@ -581,8 +581,8 @@ const LV=[
 /* Pricing. Put a price like "€300" in p; leave "" to show "Price on call". per = what the price is for. */
 const PRICING=[
  {n:"Short-form edits",d:"Reels, TikToks and Shorts that stop the scroll.",p:"",per:"per video",f:["Up to 60 seconds","Hook-first structure","Captions, sound design and color","2 rounds of revisions"]},
- {n:"Long-form edits",d:"YouTube episodes and vlogs built to hold attention.",p:"",per:"per video",f:["Up to 20 minutes","Story, pacing and retention edit","Graphics, sound design and color","Thumbnail-ready stills","2 rounds of revisions"],hot:true},
- {n:"Short + long-form edits",d:"Both formats from one editor who knows your style.",p:"",per:"per month",f:["Long-form and short-form together","A fixed number of videos each month","Priority turnaround","Direct line on WhatsApp"]}
+ {n:"Long-form edits",d:"YouTube episodes and vlogs built to hold attention.",p:"",per:"per video",f:["Up to 20 minutes","Story, pacing and retention edit","Graphics, sound design and color","Thumbnail-ready stills","2 rounds of revisions"]},
+ {n:"Short + long-form edits",d:"Both formats from one editor who knows your style.",p:"",per:"per month",f:["Long-form and short-form together","A fixed number of videos each month","Priority turnaround","Direct line on WhatsApp"],hot:true}
 ];
 const NICHES=["Construction","Food & restaurants","Cars","Sports","and many more"];
 const FAQ=[
@@ -660,7 +660,7 @@ $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" s
  setLang(LV.some(l=>l.lang==='en')?'en':'lv')}
 $('niches').innerHTML=NICHES.map(n=>`<span class="chip2 glass">${esc(n)}</span>`).join('');
 /* faq */
-$('priceList').innerHTML=PRICING.map(t=>`<div class="pc${t.hot?' hot':''}">${t.hot?'<span class="pill glass ptag">Most chosen</span>':''}<h3>${esc(t.n)}</h3><p class="pd">${esc(t.d)}</p>
+$('priceList').innerHTML=PRICING.map(t=>`<div class="pc${t.hot?' hot':''}">${t.hot?'<span class="pill glass ptag">Best value</span>':''}<h3>${esc(t.n)}</h3><p class="pd">${esc(t.d)}</p>
  <div class="pp">${t.p?`<b>${esc(t.p)}</b><span>${esc(t.per)}</span>`:`<b class="ask">Price on call</b><span>depends on length and footage</span>`}</div>
  <ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.hot?'acc':'glass'}" href="#book" data-book>Get a quote</a></div>`).join('');
 document.querySelectorAll('#priceList [data-book]').forEach(a=>{a.href=bookHref;if(CONTACT.booking){a.target='_blank';a.rel='noopener'}});
