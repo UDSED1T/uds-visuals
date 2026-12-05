@@ -316,6 +316,10 @@ nav .bar .bk{margin-left:8px}
 .final .lede{margin:18px auto 0}
 .final .hcta{margin-top:34px}
 .mbar{display:none}
+.ltabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin:0 0 16px}
+.ltabs button{border:0;background:none;color:var(--mute);padding:10px 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;transition:background .25s,color .25s}
+.ltabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.reel[hidden],.lvhint[hidden]{display:none!important}
 .niches{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.chip2{padding:8px 16px;border-radius:999px;font-size:14px}
 .clinks{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}.clinks .btn{min-height:44px;padding:0 16px;font-size:13px}
 .names{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(18px,2vw,22px);color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;width:100%}.names i{color:var(--mute);font-style:normal}
@@ -405,11 +409,13 @@ nav .bar .bk{margin-left:8px}
   <div class="wsub"><h3>Long-form <em>builds trust</em></h3><p>YouTube episodes, vlogs and business shows, structured as stories.</p></div>
   <div class="grid" id="workGrid"></div>
   <div class="gap"></div>
-  <div class="wsub"><h3>Short-form <em>builds reach</em></h3><p>With MD Digital I've made <b style="color:var(--ink);font-weight:500">2,500+ short-form videos</b> for Latvian businesses, from construction to food and from cars to sports.</p></div>
+  <div class="wsub"><h3>Short-form <em>builds reach</em></h3><p>Reels in English for Dubai creators and brands. In Latvia, with MD Digital, <b style="color:var(--ink);font-weight:500">2,500+ short-form videos</b> for businesses from construction to food and from cars to sports.</p></div>
   <div class="niches" id="niches"></div>
-  <p class="small" style="margin:0 0 14px">A few of the biggest names:</p>
+  <div class="ltabs glass" role="tablist" aria-label="Short-form language"><button role="tab" data-lang="en">English</button><button role="tab" data-lang="lv">Latvian · LV</button></div>
+  <p class="small" id="lvCap" style="margin:0 0 14px"></p>
   <div class="lv" id="lvGrid"></div>
-  <p class="small lvhint">Swipe for more →</p>
+  <p class="small" id="lvEmpty" hidden style="padding:28px 0">English short-form samples are being added. Switch to LV to see the Latvian work, or <a href="#book" style="color:var(--ink)">book a call</a> to see more.</p>
+  <p class="small lvhint" id="lvHint">Swipe for more →</p>
 </div></section>
 
 <!-- 6 · Process -->
@@ -500,11 +506,12 @@ const WORK=[
  {t:"Nicole's vlog",who:"Nicole Kraemer",kind:"Long-form vlog",url:"https://youtu.be/dmBOb8JQJ50",yt:"dmBOb8JQJ50",clip:"",note:"A long-form vlog edited for Nicole's channel.",bg:"linear-gradient(135deg,#3a2433,#140c12 60%,#2e2a26)"}
 ];
 const LV=[
- {n:"Xpadel Jelgava",k:"Opening edit",url:"",clip:"reels/xpadel.mp4",poster:"reels/xpadel.jpg",bg:"linear-gradient(170deg,#2d3a1e,#10140a)"},
- {n:"Green Motors",k:"Short-form ad",url:"",clip:"reels/green-motors.mp4",poster:"reels/green-motors.jpg",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
- {n:"Short-form ad",k:"Latvian language",url:"",clip:"reels/lv-ad.mp4",poster:"reels/lv-ad.jpg",desc:"A short-form ad in Latvian, edited with MD Digital.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
- {n:"Ausmeņa Kebabs",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#4a2418,#170c08)"},
- {n:"Conway",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#23283a,#0b0d14)"}
+ {lang:"en",n:"The Deal Hunt · Kamil Mag",k:"Dubai real estate reel",url:"",clip:"reels/kamil-reel.mp4",poster:"reels/kamil-reel.jpg",desc:"A short-form reel for Kamil Magomedov's Dubai real estate brand, The Deal Hunt.",bg:"linear-gradient(170deg,#123040,#0a161d)"},
+ {lang:"lv",n:"Xpadel Jelgava",k:"Opening edit",url:"",clip:"reels/xpadel.mp4",poster:"reels/xpadel.jpg",bg:"linear-gradient(170deg,#2d3a1e,#10140a)"},
+ {lang:"lv",n:"Green Motors",k:"Short-form ad",url:"",clip:"reels/green-motors.mp4",poster:"reels/green-motors.jpg",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
+ {lang:"lv",n:"Short-form ad",k:"Latvian language",url:"",clip:"reels/lv-ad.mp4",poster:"reels/lv-ad.jpg",desc:"A short-form ad in Latvian, edited with MD Digital.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
+ {lang:"lv",n:"Ausmeņa Kebabs",k:"Short-form ad",url:"",clip:"reels/ausmena.mp4",poster:"reels/ausmena.jpg",bg:"linear-gradient(170deg,#4a2418,#170c08)"},
+ {lang:"lv",n:"Conway",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#23283a,#0b0d14)"}
 ];
 const NICHES=["Construction","Food & restaurants","Cars","Sports","and many more"];
 const FAQ=[
@@ -574,6 +581,12 @@ $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" s
   <div><div class="n">${esc(l.n)}</div><div class="bar"><i></i></div></div></button>`).join('');
 
 {const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('.reel .rv').forEach(v=>vio.observe(v))}
+{const CAP={en:"English short-form for international brands and creators.",lv:"Latvian market with MD Digital. A few of the biggest names:"};
+ const setLang=lg=>{let n=0;document.querySelectorAll('#lvGrid .reel').forEach((r,i)=>{const on=(LV[i].lang||'lv')===lg;r.hidden=!on;if(on)n++;const v=r.querySelector('video');if(v&&!on)v.pause()});
+  $('lvGrid').style.setProperty('--n',Math.max(n,4));$('lvEmpty').hidden=n>0;$('lvHint').hidden=n<2;$('lvCap').textContent=n?CAP[lg]:'';
+  document.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.lang===lg))};
+ document.querySelector('.ltabs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+ setLang(LV.some(l=>l.lang==='en')?'en':'lv')}
 $('niches').innerHTML=NICHES.map(n=>`<span class="chip2 glass">${esc(n)}</span>`).join('');
 /* faq */
 $('faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
