@@ -357,6 +357,7 @@ nav .bar .bk{margin-left:8px}
 .pc li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--acc);color:var(--on);margin-top:2px}
 .pc .btn{align-self:flex-start}
 @media(max-width:900px){.prices{grid-template-columns:1fr}}
+.cstats{display:flex;gap:22px;flex-wrap:wrap}.cstats:empty{display:none}
 .ltabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin:0 0 16px}
 .ltabs button{border:0;background:none;color:var(--mute);padding:10px 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;transition:background .25s,color .25s}
 .ltabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -546,18 +547,18 @@ const CONTACT={booking:"https://wa.me/37126822910?text=Hi%20Uldis%2C%20I%27d%20l
 /* Numbers. Only real figures. A stat with value "" is hidden. */
 const STATS=[
  {v:1,suf:"M+",l:"views across the YouTube channels I edit for"},
- {v:60,suf:"K+",l:"combined subscribers of those creators"},
+ {v:200,suf:"K+",l:"combined followers of those creators"},
  {v:2500,suf:"+",l:"short-form videos for Latvian brands"}
 ];
 /* Figures from public channel stats (vidIQ), late Nov / early Dec 2026. Update as channels grow. */
 /* Creators. img: a photo file path or data URI (shown instead of initials). subs: e.g. "107K". */
 const CREATORS=[
- {n:"Dylan Ferguson",h:"@thedylanferguson",tag:"Dubai",img:"img/dylan.jpg",pos:"50% 55%",subs:"12.9K",views:"1.4M views",c:"#5a4a2e",niche:"Ultra-luxury real estate agent selling Dubai's top properties",aud:"High-net-worth buyers and investors",yt:"https://www.youtube.com/@thedylanferguson",ig:"https://www.instagram.com/thedylanferguson",work:"Long-form vlogs"},
- {n:"Frank Warrink",h:"@frankwarrink",tag:"Trading",img:"img/frank.jpg",pos:"50% 30%",subs:"",views:"New channel, 2026",c:"#7a2a2a",niche:"Trading educator, founder of F369",aud:"Futures and day traders",yt:"https://www.youtube.com/@frankwarrink",ig:"https://www.instagram.com/frankwarrink",work:"I edit every video on the channel"},
- {n:"Warren 'The Mechanic' Spencer",h:"@ThemechanicKO",tag:"Misfits Boxing",img:"img/warren.jpg",pos:"50% 42%",subs:"109K",views:"2.1M views",c:"#2f4a2c",niche:"Pro crossover boxer and MMA fighter with fight and travel vlogs",aud:"Combat sports fans worldwide",yt:"https://www.youtube.com/@ThemechanicKO",ig:"https://www.instagram.com/themechanic",work:"Travel vlogs"},
- {n:"Kamil Magomedov · The Deal Hunt",h:"@ThedealhuntKamilMag",tag:"Dubai",img:"img/kamil.jpg",pos:"30% 55%",subs:"",views:"",c:"#1f4e66",niche:"CEO of KM Capital. Named top-performing broker for Expo City Dubai, and sold out three full buildings in under seven hours",aud:"Entrepreneurs and investors in 40+ countries",yt:"https://www.youtube.com/@ThedealhuntKamilMag",ig:"https://www.instagram.com/kamilmagrealestate",work:"I edit his weekly business show"},
- {n:"Kristaps Kukainis",h:"@kristvps",tag:"Dubai",img:"img/kristaps.jpg",pos:"50% 30%",subs:"",views:"",c:"#3a3550",niche:"Co-founder of Eksplode Media, leads long-form strategy and creative direction for founders",aud:"Founders and creators building personal brands",ig:"https://www.instagram.com/kristvps",work:"Worked together on long-form"},
- {n:"Nicole Kraemer",h:"@nicole_kraemer_official",tag:"Dubai",img:"img/nicole.jpg",pos:"55% 30%",yt:"https://youtu.be/dmBOb8JQJ50",subs:"",views:"",c:"#5a2e4a",niche:"",aud:"",ig:"https://www.instagram.com/nicole_kraemer_official",work:"Long-form vlog"}
+ {igf:"",n:"Dylan Ferguson",h:"@thedylanferguson",tag:"Dubai",img:"img/dylan.jpg",pos:"50% 55%",subs:"12.9K",views:"1.4M views",c:"#5a4a2e",niche:"Ultra-luxury real estate agent selling Dubai's top properties",aud:"High-net-worth buyers and investors",yt:"https://www.youtube.com/@thedylanferguson",ig:"https://www.instagram.com/thedylanferguson",work:"Long-form vlogs"},
+ {igf:"",n:"Frank Warrink",h:"@frankwarrink",tag:"Trading",img:"img/frank.jpg",pos:"50% 30%",subs:"",views:"New channel, 2026",c:"#7a2a2a",niche:"Trading educator, founder of F369",aud:"Futures and day traders",yt:"https://www.youtube.com/@frankwarrink",ig:"https://www.instagram.com/frankwarrink",work:"I edit every video on the channel"},
+ {igf:"",n:"Warren 'The Mechanic' Spencer",h:"@ThemechanicKO",tag:"Misfits Boxing",img:"img/warren.jpg",pos:"50% 42%",subs:"109K",views:"2.1M views",c:"#2f4a2c",niche:"Pro crossover boxer and MMA fighter with fight and travel vlogs",aud:"Combat sports fans worldwide",yt:"https://www.youtube.com/@ThemechanicKO",ig:"https://www.instagram.com/themechanic",work:"Travel vlogs"},
+ {igf:"",n:"Kamil Magomedov · The Deal Hunt",h:"@ThedealhuntKamilMag",tag:"Dubai",img:"img/kamil.jpg",pos:"30% 55%",subs:"",views:"",c:"#1f4e66",niche:"CEO of KM Capital. Named top-performing broker for Expo City Dubai, and sold out three full buildings in under seven hours",aud:"Entrepreneurs and investors in 40+ countries",yt:"https://www.youtube.com/@ThedealhuntKamilMag",ig:"https://www.instagram.com/kamilmagrealestate",work:"I edit his weekly business show"},
+ {igf:"",n:"Kristaps Kukainis",h:"@kristvps",tag:"Dubai",img:"img/kristaps.jpg",pos:"50% 30%",subs:"",views:"",c:"#3a3550",niche:"Co-founder of Eksplode Media, leads long-form strategy and creative direction for founders",aud:"Founders and creators building personal brands",ig:"https://www.instagram.com/kristvps",work:"Worked together on long-form"},
+ {igf:"",n:"Nicole Kraemer",h:"@nicole_kraemer_official",tag:"Dubai",img:"img/nicole.jpg",pos:"55% 30%",yt:"https://youtu.be/dmBOb8JQJ50",subs:"",views:"",c:"#5a2e4a",niche:"",aud:"",ig:"https://www.instagram.com/nicole_kraemer_official",work:"Long-form vlog"}
 ];
 const WORK=[
  {t:"Day In My Life Running An AI Trading System",who:"Frank Warrink",kind:"Long-form vlog",url:"https://youtu.be/kLsSZfVNVw8",yt:"kLsSZfVNVw8",clip:"",note:"I edit every video on this trading education channel.",bg:"linear-gradient(135deg,#2a1414,#120b0b 60%,#2b2b2b)"},
@@ -622,7 +623,7 @@ vbox.addEventListener('click',e=>{if(!e.target.closest('#vplay'))return;
 /* trust strip */
 const withImg=CREATORS.filter(c=>c.img);$('faces').innerHTML=withImg.map(c=>avatar(c)).join('');
 if(!withImg.length){$('faces').outerHTML=`<p class="names">${CREATORS.slice(0,4).map(c=>esc(c.n.split(' · ')[0].replace(/ '.*' /,' '))).join('<i>·</i>')}</p>`}
-$('trustTxt').textContent='Trusted by Dubai founders and creators with 60K+ subscribers';
+$('trustTxt').textContent='Trusted by Dubai founders and creators with 200K+ followers';
 
 /* stats, counting up when they scroll into view */
 const fmt=(x,st)=>st.dec?x.toFixed(st.dec):Math.round(x).toLocaleString('en-US');
@@ -637,7 +638,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const sio=new Interse
 $('cgrid').innerHTML=CREATORS.map(c=>`<div class="ccard${c.img?' ph':''}"${c.img?` style="--img:url('${esc(c.img)}')"`:''}>
  ${c.img?`<div class="cphoto"><img src="${esc(c.img)}" alt="${esc(c.n)}" loading="lazy" style="object-position:${esc(c.pos||'50% 30%')}"><span class="pill glass">${esc(c.tag)}</span></div>`:`<div class="ctop"><span class="pill glass">${esc(c.tag)}</span></div>`}
  <div><h3>${esc(c.n)}</h3><div class="h">${esc(c.h)}</div></div>
- ${c.subs?`<div class="subs">${esc(c.subs)}<small>subscribers</small></div>`:''}${c.views?`<div class="h">${esc(c.views)}</div>`:''}
+ <div class="cstats">${c.subs?`<div class="subs">${esc(c.subs)}<small>YouTube subscribers</small></div>`:''}${c.igf?`<div class="subs">${esc(c.igf)}<small>Instagram followers</small></div>`:''}</div>${c.views?`<div class="h">${esc(c.views)}</div>`:''}
  ${c.niche?`<p class="who">${esc(c.niche)}</p>`:''}${c.aud?`<p>Audience: ${esc(c.aud)}</p>`:''}${c.work?`<p>${esc(c.work)}</p>`:''}
  <div class="clinks">${c.yt?`<a class="btn glass sm" href="${esc(c.yt)}" target="_blank" rel="noopener">YouTube ↗</a>`:''}${c.ig?`<a class="btn glass sm" href="${esc(c.ig)}" target="_blank" rel="noopener">Instagram ↗</a>`:''}</div></div>`).join('');
 
