@@ -342,6 +342,20 @@ nav .bar .bk{margin-left:8px}
 .arow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sig{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:var(--mute)}
 @media(max-width:800px){.about{grid-template-columns:1fr}.aph{max-width:420px}}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pc{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,34px);border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.pc.hot{border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--acc) 35%,transparent)}
+.pc .ptag{position:absolute;top:22px;right:22px;font-size:12px}
+.pc h3{font-size:30px}
+.pc .pd{color:var(--mute);font-size:15px;min-height:3em}
+.pp b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,4.4vw,58px);line-height:1}
+.pp b.ask{font-size:clamp(30px,3vw,40px);font-style:italic}
+.pp span{font-size:13px;color:var(--mute)}
+.pc ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:10px;flex:1}
+.pc li{display:flex;gap:10px;font-size:15px}
+.pc li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--acc);color:var(--on);margin-top:2px}
+.pc .btn{align-self:flex-start}
+@media(max-width:900px){.prices{grid-template-columns:1fr}}
 .ltabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin:0 0 16px}
 .ltabs button{border:0;background:none;color:var(--mute);padding:10px 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;transition:background .25s,color .25s}
 .ltabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -386,7 +400,7 @@ nav .bar .bk{margin-left:8px}
 
 <nav><div class="bar glass">
   <a class="mark" href="#top" aria-label="UDS Visuals, back to top"><svg class="logo" viewBox="0 0 340 140" role="img" aria-label="UDS Visuals"><use href="#uds"/></svg></a>
-  <div class="links" id="nl"><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+  <div class="links" id="nl"><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
   <a class="btn acc sm bk" href="#book" data-book>Book a call</a>
 </div></nav>
 
@@ -487,6 +501,12 @@ nav .bar .bk{margin-left:8px}
   </div>
 </div></section>
 
+<!-- Pricing -->
+<section class="band" id="pricing"><div class="wrap">
+  <div class="sh"><h2>Pricing.<br><em>Simple and clear.</em></h2><p class="lede">Pick what fits your channel. Every package includes revisions and a direct line to me.</p></div>
+  <div class="prices" id="priceList"></div>
+</div></section>
+
 <!-- 8 · FAQ -->
 <section class="band" id="faq"><div class="wrap">
   <div class="sh"><h2>Questions</h2></div>
@@ -557,6 +577,12 @@ const LV=[
  {lang:"lv",n:"Ausmeņa Kebabs",k:"Short-form ad",url:"",clip:"reels/ausmena.mp4",poster:"reels/ausmena.jpg",bg:"linear-gradient(170deg,#4a2418,#170c08)"},
  {lang:"lv",n:"Green Motors",k:"Short-form ad",url:"",clip:"reels/green-motors.mp4",poster:"reels/green-motors.jpg",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
  {lang:"lv",n:"Conway",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#23283a,#0b0d14)"}
+];
+/* Pricing. Put a price like "€300" in p; leave "" to show "Price on call". per = what the price is for. */
+const PRICING=[
+ {n:"Short-form",d:"Reels, TikToks and Shorts that stop the scroll.",p:"",per:"per video",f:["Up to 60 seconds","Hook-first structure","Captions, sound design and color","2 rounds of revisions"]},
+ {n:"Long-form",d:"YouTube episodes and vlogs built to hold attention.",p:"",per:"per video",f:["Up to 20 minutes","Story, pacing and retention edit","Graphics, sound design and color","Thumbnail-ready stills","2 rounds of revisions"],hot:true},
+ {n:"Monthly partner",d:"Your full content edited by one person who knows your style.",p:"",per:"per month",f:["Long-form and short-form together","A fixed number of videos each month","Priority turnaround","Direct line on WhatsApp"]}
 ];
 const NICHES=["Construction","Food & restaurants","Cars","Sports","and many more"];
 const FAQ=[
@@ -634,6 +660,10 @@ $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" s
  setLang(LV.some(l=>l.lang==='en')?'en':'lv')}
 $('niches').innerHTML=NICHES.map(n=>`<span class="chip2 glass">${esc(n)}</span>`).join('');
 /* faq */
+$('priceList').innerHTML=PRICING.map(t=>`<div class="pc${t.hot?' hot':''}">${t.hot?'<span class="pill glass ptag">Most chosen</span>':''}<h3>${esc(t.n)}</h3><p class="pd">${esc(t.d)}</p>
+ <div class="pp">${t.p?`<b>${esc(t.p)}</b><span>${esc(t.per)}</span>`:`<b class="ask">Price on call</b><span>depends on length and footage</span>`}</div>
+ <ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.hot?'acc':'glass'}" href="#book" data-book>Get a quote</a></div>`).join('');
+document.querySelectorAll('#priceList [data-book]').forEach(a=>{a.href=bookHref;if(CONTACT.booking){a.target='_blank';a.rel='noopener'}});
 $('faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 /* contact */
