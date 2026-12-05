@@ -676,7 +676,7 @@ if(CONTACT.instagram)ctas.push(`<a class="btn glass" href="https://instagram.com
 if(CONTACT.whatsapp){if(!/wa\.me/.test(CONTACT.booking))ctas.push(`<a class="btn glass" href="https://wa.me/${esc(CONTACT.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`);addr.push(esc(CONTACT.whatsapp))}
 $('ctas').innerHTML=ctas.join('')||'<span class="btn acc lg" aria-disabled="true">Booking opens soon</span>';
 $('ctas').style.cssText='display:flex;gap:12px;flex-wrap:wrap;justify-content:center';
-$('addr').innerHTML=addr.join(' · ');
+$('addr').remove();
 
 /* dialog */
 const items=[...WORK.map((w,i)=>({type:'w',i})),...LV.map((l,i)=>({type:'l',i}))];
