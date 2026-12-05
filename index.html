@@ -100,6 +100,9 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:color-mix(in srgb
 .work[hidden]{display:none}
 .frame{aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2.4vw,28px);color:#f3f0ea;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .frame::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 80% 10%,rgba(255,255,255,.16),transparent 55%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45));z-index:-1}
+.frame .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.work:hover .frame .th{transform:scale(1.04)}
+.frame.has-th::after{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 45%,rgba(0,0,0,.8))}
 .work:hover .frame{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .frame .t{font-family:"Instrument Serif",serif;font-size:clamp(24px,2.8vw,38px);line-height:1.05;max-width:18ch;text-wrap:balance}
 .frame .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
@@ -489,7 +492,7 @@ const WORK=[
  {t:"An Emotional Roller Coaster in the Philippines",who:"Warren 'The Mechanic' Spencer",kind:"Travel vlog",url:"https://youtu.be/kLI5NFg_dPQ",yt:"kLI5NFg_dPQ",clip:"",note:"A travel story from a Misfits Boxing fighter, paced for fight and lifestyle fans.",bg:"linear-gradient(135deg,#2b3b2a,#121812 60%,#3b3520)"},
  {t:"I Bought a Dubai Apartment and This Yacht Came With It",who:"The Deal Hunt · Kamil Mag",kind:"Business show",url:"https://youtu.be/DTqB_JsuCk0",yt:"DTqB_JsuCk0",clip:"",note:"An episode of a weekly Dubai business show for entrepreneurs and investors.",bg:"linear-gradient(135deg,#123040,#0a161d 60%,#2a2a33)"},
  {t:"Nicole's vlog",who:"Nicole Kraemer",kind:"Long-form vlog",url:"https://youtu.be/dmBOb8JQJ50",yt:"dmBOb8JQJ50",clip:"",note:"A long-form vlog edited for Nicole's channel.",bg:"linear-gradient(135deg,#3a2433,#140c12 60%,#2e2a26)"},
- {t:"Every video on the channel",who:"Frank Warrink",kind:"Full channel",url:"https://www.youtube.com/@frankwarrink/videos",yt:"",clip:"",note:"I edit every video on this trading education channel.",bg:"linear-gradient(135deg,#2a1414,#120b0b 60%,#2b2b2b)"}
+ {t:"Every video on the channel",who:"Frank Warrink",kind:"Full channel",url:"https://www.youtube.com/@frankwarrink/videos",yt:"",thumb:"img/frank.jpg",clip:"",note:"I edit every video on this trading education channel.",bg:"linear-gradient(135deg,#2a1414,#120b0b 60%,#2b2b2b)"}
 ];
 const LV=[
  {n:"Green Motors",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
@@ -554,8 +557,9 @@ $('cgrid').innerHTML=CREATORS.map(c=>`<div class="ccard${c.img?' ph':''}"${c.img
  <div class="clinks">${c.yt?`<a class="btn glass sm" href="${esc(c.yt)}" target="_blank" rel="noopener">YouTube ↗</a>`:''}${c.ig?`<a class="btn glass sm" href="${esc(c.ig)}" target="_blank" rel="noopener">Instagram ↗</a>`:''}</div></div>`).join('');
 
 /* work */
+const thumbOf=w=>w.thumb||(w.yt?`https://i.ytimg.com/vi/${encodeURIComponent(w.yt)}/maxresdefault.jpg`:'');
 $('workGrid').innerHTML=WORK.map((w,i)=>`<button class="work" data-open="w${i}" aria-label="Open ${esc(w.t)}">
-  <div class="frame" style="background:${w.bg}"><div class="meta"><span class="pill glass">${esc(w.kind)}</span><span>YouTube</span></div>
+  <div class="frame${thumbOf(w)?' has-th':''}" style="background:${w.bg}">${thumbOf(w)?`<img class="th" src="${esc(thumbOf(w))}" alt="" loading="lazy" onerror="if(this.dataset.f!=1&&this.src.includes('maxresdefault')){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.parentNode.classList.remove('has-th');this.remove()}">`:''}<div class="meta"><span class="pill glass">${esc(w.kind)}</span><span>YouTube</span></div>
    <div class="meta" style="align-items:end"><div class="t">${esc(w.t)}</div>${playIcon()}</div></div>
   <div class="cap"><span>${esc(w.who)}</span><span>Edited by UDS</span></div></button>`).join('');
 $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel" style="background:${l.bg}" data-open="l${i}" aria-label="Open ${esc(l.n)}">
@@ -583,7 +587,7 @@ const nav2='<div class="dnav"><button class="ib glass" data-step="-1" aria-label
 const render=()=>{const it=items[cur];let top,body;
  if(it.type==='w'){const w=WORK[it.i];
   const pv=w.clip?`<div class="pv"><video src="${esc(w.clip)}" autoplay muted playsinline controls></video></div>`:(canEmbed&&w.yt)?`<div class="pv"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.yt)}?start=0&end=${PREVIEW_SECONDS}&autoplay=1&mute=1&rel=0&playsinline=1" title="Preview of ${esc(w.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:'';
-  top=pv||`<div class="frame" style="background:${w.bg}"><div class="meta"><span class="pill glass">${esc(w.kind)}</span></div><div class="t">${esc(w.t)}</div></div>`;
+  top=pv||`<div class="frame${thumbOf(w)?' has-th':''}" style="background:${w.bg}">${thumbOf(w)?`<img class="th" src="${esc(thumbOf(w))}" alt="" loading="lazy" onerror="if(this.dataset.f!=1&&this.src.includes('maxresdefault')){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.parentNode.classList.remove('has-th');this.remove()}">`:''}<div class="meta"><span class="pill glass">${esc(w.kind)}</span></div><div class="t">${esc(w.t)}</div></div>`;
   body=`${pv?`<p class="pvl"><span class="dot"></span>Preview · first minute</p>`:''}<h3 id="dt">${esc(w.t)}</h3><p class="small">${esc(w.who)}</p><p class="lede">${esc(w.note)}</p>
   <div class="row"><a class="btn acc" href="${esc(w.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="btn glass sm" href="${esc(bookHref)}" data-close>Book a call</a>${nav2}</div>`}
  else{const l=LV[it.i];
