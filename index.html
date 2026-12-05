@@ -342,6 +342,14 @@ nav .bar .bk{margin-left:8px}
 .arow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sig{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:var(--mute)}
 @media(max-width:800px){.about{grid-template-columns:1fr}.aph{max-width:420px}}
+.spots{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);margin:0 0 22px;padding:10px 16px;border-radius:999px;border:1px solid var(--line)}
+.spots .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 0%,transparent)}}
+.guar{margin:-8px 0 22px;font-size:15px;color:var(--ink)}
+.guar::before{content:"✓ ";color:var(--acc)}
+.pc .po{margin:0;padding:0;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;font-weight:500;font-style:normal;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.pp s.old{display:block;color:var(--mute);font-size:18px;margin-bottom:4px}
+.pp em.save{display:table;margin-top:10px;font-style:normal;font-size:12px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink)}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .pc{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,34px);border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
 .pc.hot{border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--acc) 35%,transparent)}
@@ -505,7 +513,9 @@ nav .bar .bk{margin-left:8px}
 
 <!-- Pricing -->
 <section class="band" id="pricing"><div class="wrap">
-  <div class="sh"><h2>Pricing.<br><em>Simple and clear.</em></h2><p class="lede">Pick what fits your channel. Every package includes revisions and a direct line to me.</p></div>
+  <div class="sh"><h2>Pricing.<br><em>Simple and clear.</em></h2><p class="lede">You film. I handle the edit, the polish and the posting. Every package includes revisions and a direct line to me.</p></div>
+  <p class="spots"><span class="dot"></span>Limited spots: I work with a maximum of 4 short-form clients and 3 full-package clients at a time.</p>
+  <p class="guar" id="guar" hidden></p>
   <div class="prices" id="priceList"></div>
 </div></section>
 
@@ -582,9 +592,9 @@ const LV=[
 ];
 /* Pricing. Put a price like "€300" in p; leave "" to show "Price on call". per = what the price is for. */
 const PRICING=[
- {n:"Short-form edits",d:"Reels, TikToks and Shorts that stop the scroll.",p:"$2,200",per:"per month",f:["20 premium short-form videos / month","Up to 60 seconds","Posting & full account management","Captions, sound design and color","2 rounds of revisions"]},
- {n:"Long-form edits",d:"YouTube episodes and vlogs built to hold attention.",p:"$3,500",per:"per month",f:["4 premium YouTube videos / month","Up to 20 minutes","Story, pacing and retention edit","Graphics, sound design and color","2 rounds of revisions"]},
- {n:"Short + long-form edits",d:"Both formats from one editor who knows your style.",p:"$5,000",per:"per month",f:["20 premium short-form videos / month","4 premium YouTube videos / month","Posting & full account management","Ideas & scripts","Captions, sound design and color","2 rounds of revisions"],hot:true}
+ {n:"Short-form edits",d:"Reels, TikToks and Shorts that stop the scroll.",o:"Be seen every day by the people who buy from you.",p:"$2,200",per:"per month",f:["20 premium short-form videos / month","Up to 60 seconds","Posting & full account management","Captions, sound design and color","2 rounds of revisions"]},
+ {n:"Long-form edits",d:"YouTube episodes and vlogs built to hold attention.",o:"Turn viewers into clients who already trust you.",p:"$3,500",per:"per month",f:["4 premium YouTube videos / month","Up to 20 minutes","Story, pacing and retention edit","Graphics, sound design and color","2 rounds of revisions"]},
+ {n:"Short + long-form edits",d:"Both formats from one editor who knows your style.",o:"Your full content department. You film, I do the rest.",old:"$5,700",save:"Save $700, ideas & scripts included",p:"$5,000",per:"per month",f:["20 premium short-form videos / month","4 premium YouTube videos / month","Posting & full account management","Ideas & scripts","Captions, sound design and color","2 rounds of revisions"],hot:true}
 ];
 const NICHES=["Construction","Food & restaurants","Cars","Sports","and many more"];
 const FAQ=[
@@ -662,10 +672,13 @@ $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" s
  setLang(LV.some(l=>l.lang==='en')?'en':'lv')}
 $('niches').innerHTML=NICHES.map(n=>`<span class="chip2 glass">${esc(n)}</span>`).join('');
 /* faq */
-$('priceList').innerHTML=PRICING.map(t=>`<div class="pc${t.hot?' hot':''}">${t.hot?'<span class="pill glass ptag">Best value</span>':''}<h3>${esc(t.n)}</h3><p class="pd">${esc(t.d)}</p>
- <div class="pp">${t.p?`<b>${esc(t.p)}</b><span>${esc(t.per)}</span>`:`<b class="ask">Price on call</b><span>depends on length and footage</span>`}</div>
+$('priceList').innerHTML=PRICING.map(t=>`<div class="pc${t.hot?' hot':''}">${t.hot?'<span class="pill glass ptag">Best value</span>':''}<h3>${esc(t.n)}</h3><p class="pd">${esc(t.d)}</p>${t.o?`<p class="po">${esc(t.o)}</p>`:''}
+ <div class="pp">${t.p?`${t.old?`<s class="old">${esc(t.old)}</s>`:''}<b>${esc(t.p)}</b><span>${esc(t.per)}</span>${t.save?`<em class="save">${esc(t.save)}</em>`:''}`:`<b class="ask">Price on call</b><span>depends on length and footage</span>`}</div>
  <ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.hot?'acc':'glass'}" href="#book" data-book>Get a quote</a></div>`).join('');
 document.querySelectorAll('#priceList [data-book]').forEach(a=>{a.href=bookHref;if(CONTACT.booking){a.target='_blank';a.rel='noopener'}});
+/* Guarantee text shown above the cards; "" hides it. */
+const GUARANTEE="On time, or it's free: if a video misses the agreed deadline, you don't pay for it.";
+if(GUARANTEE){$('guar').textContent=GUARANTEE;$('guar').hidden=false}
 $('faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 /* contact */
