@@ -123,7 +123,7 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:color-mix(in srgb
 .reach{font-family:"Instrument Serif",serif;font-size:28px;white-space:nowrap;display:flex;align-items:center;gap:16px}
 .reach small{display:block;font-family:"Inter Tight",sans-serif;font-size:12px;color:var(--mute)}
 /* latvia */
-.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.lv{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .reel{aspect-ratio:9/16;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#f3f0ea;position:relative;overflow:hidden;isolation:isolate;border:0;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .reel .rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .reel.has-v::after{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 60%,rgba(0,0,0,.7))}
@@ -502,6 +502,7 @@ const WORK=[
 const LV=[
  {n:"Xpadel Jelgava",k:"Opening edit",url:"",clip:"reels/xpadel.mp4",poster:"reels/xpadel.jpg",bg:"linear-gradient(170deg,#2d3a1e,#10140a)"},
  {n:"Green Motors",k:"Short-form ad",url:"",clip:"reels/green-motors.mp4",poster:"reels/green-motors.jpg",bg:"linear-gradient(170deg,#1f3b2c,#0c1712)"},
+ {n:"Short-form ad",k:"Latvian language",url:"",clip:"reels/lv-ad.mp4",poster:"reels/lv-ad.jpg",desc:"A short-form ad in Latvian, edited with MD Digital.",bg:"linear-gradient(170deg,#23283a,#0b0d14)"},
  {n:"Ausmeņa Kebabs",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#4a2418,#170c08)"},
  {n:"Conway",k:"Short-form ads",url:"",bg:"linear-gradient(170deg,#23283a,#0b0d14)"}
 ];
@@ -567,6 +568,7 @@ $('workGrid').innerHTML=WORK.map((w,i)=>`<button class="work" data-open="w${i}" 
   <div class="frame${thumbOf(w)?' has-th':''}" style="background:${w.bg}">${thumbOf(w)?`<img class="th" src="${esc(thumbOf(w))}" alt="" loading="lazy" onerror="if(this.dataset.f!=1&&this.src.includes('maxresdefault')){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.parentNode.classList.remove('has-th');this.remove()}">`:''}<div class="meta"><span class="pill glass">${esc(w.kind)}</span><span>YouTube</span></div>
    <div class="meta" style="align-items:end"><div class="t">${esc(w.t)}</div>${playIcon()}</div></div>
   <div class="cap"><span>${esc(w.who)}</span><span>Edited by UDS</span></div></button>`).join('');
+$('lvGrid').style.setProperty('--n',LV.length);
 $('lvGrid').innerHTML=LV.map((l,i)=>`<button class="reel${l.clip?' has-v':''}" style="background:${l.bg}" data-open="l${i}" aria-label="Open ${esc(l.n)}">${l.clip?`<video class="rv" src="${esc(l.clip)}" poster="${esc(l.poster||'')}" muted loop playsinline preload="none"></video>`:''}
   <div class="top"><span class="pill glass">${esc(l.k)}</span>${playIcon()}</div>
   <div><div class="n">${esc(l.n)}</div><div class="bar"><i></i></div></div></button>`).join('');
@@ -598,7 +600,7 @@ const render=()=>{const it=items[cur];let top,body;
   <div class="row"><a class="btn acc" href="${esc(w.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="btn glass sm" href="${esc(bookHref)}" data-close>Book a call</a>${nav2}</div>`}
  else{const l=LV[it.i];
   top=l.clip?`<div class="vstage"><video src="${esc(l.clip)}" poster="${esc(l.poster||'')}" autoplay playsinline controls loop></video></div>`:`<div class="frame v" style="background:${l.bg}"><div class="meta"><span class="pill glass">${esc(l.k)} · with MD Digital</span></div><div class="t">${esc(l.n)}</div></div>`;
-  body=`<h3 id="dt">${esc(l.n)}</h3><p class="small">Latvia · vertical 9:16</p><p class="lede">Short-form ads and Reels for ${esc(l.n)}, edited with MD Digital.</p>
+  body=`<h3 id="dt">${esc(l.n)}</h3><p class="small">Latvia · vertical 9:16</p><p class="lede">${esc(l.desc||`Short-form ads and Reels for ${l.n}, edited with MD Digital.`)}</p>
   <div class="row">${l.url?`<a class="btn acc" href="${esc(l.url)}" target="_blank" rel="noopener">Watch the reel ↗</a>`:(l.clip?`<a class="btn acc" href="${esc(bookHref)}" data-close>Book a call</a>`:`<a class="btn acc" href="${esc(bookHref)}" data-close>Ask to see the reels</a>`)}${nav2}</div>`}
  dlg.innerHTML=`<div style="position:relative">${top}<div class="dbody">${body}</div><button class="ib glass x" data-close aria-label="Close">✕</button></div>`};
 const open=k=>{cur=items.findIndex(x=>(x.type+x.i)===k);if(cur<0)return;opener=document.activeElement;render();ov.classList.add('open');ov.setAttribute('aria-hidden','false');dlg.querySelector('.x').focus()};
